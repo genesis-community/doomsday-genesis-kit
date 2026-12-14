@@ -62,6 +62,39 @@ secret/exodus/vaults-stale/vault:
   url: https://10.0.2.40
   ca: test-stale-ca
 
+secret/exodus/vaults-http/vault:
+  url: http://10.0.2.50
+  ca: test-http-ca
+  doomsday_approle_id: test-http-role-id
+  doomsday_approle_secret: test-http-secret-id
+
+secret/exodus/vaults-port/openbao:
+  url: https://10.0.2.60:8443
+  ca: test-port-ca
+  doomsday_approle_id: test-port-role-id
+  doomsday_approle_secret: test-port-secret-id
+
+secret/exodus/vaults-8200/vault:
+  url: https://10.0.2.70:8200
+  ca: test-8200-ca
+  doomsday_approle_id: test-8200-role-id
+  doomsday_approle_secret: test-8200-secret-id
+
+secret/exodus/vaults-slash/openbao:
+  url: https://10.0.2.80/
+  ca: test-slash-ca
+  doomsday_approle_id: test-slash-role-id
+  doomsday_approle_secret: test-slash-secret-id
+
+secret/vaults/mgmt/doomsday/vault/prefixes:
+  vaults-ext: secret/ext
+secret/vaults/mgmt/doomsday/vault:
+  url: https://vault.example.com/proxy/
+  ca: test-external-ca
+  namespace: test-external-namespace
+  approle_id: test-external-role-id
+  approle_secret: test-external-secret-id
+
 secret/vaults/mgmt/doomsday/users/admin:
   password: test-admin-password
 secret/vaults/mgmt/doomsday/ssl/server:

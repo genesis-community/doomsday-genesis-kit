@@ -1,13 +1,14 @@
 #!/bin/sh
 # Stand-in for the bosh CLI so the blueprint hook can list deployments
 # without a director.  Any other invocation is passed to the real bosh.
-# The vaults-mgmt spec sees BOSH-deployed Vault and OpenBAO deployments;
-# every other environment sees none.
+# The vaults-mgmt spec sees BOSH-deployed Vault and OpenBAO deployments,
+# whose exodus urls cover addresses with and without a port, over http and
+# https, and with a trailing slash; every other environment sees none.
 case " $* " in
   *" deployments "*)
     case "${BOSH_DEPLOYMENT:-}" in
       vaults-mgmt-doomsday)
-        rows='{"name":"vaults-mgmt-doomsday"},{"name":"vaults-mgmt-vault"},{"name":"vaults-ocf-openbao"},{"name":"vaults-stale-vault"}' ;;
+        rows='{"name":"vaults-mgmt-doomsday"},{"name":"vaults-mgmt-vault"},{"name":"vaults-ocf-openbao"},{"name":"vaults-stale-vault"},{"name":"vaults-http-vault"},{"name":"vaults-port-openbao"},{"name":"vaults-8200-vault"},{"name":"vaults-slash-openbao"}' ;;
       *)
         rows='' ;;
     esac

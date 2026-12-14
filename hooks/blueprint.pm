@@ -244,6 +244,64 @@ sub _vault_op {
 	return '(( vault "'.$_[0].'" ))';
 }
 
+# _with_default_port - a vault address with its scheme's port made explicit {{{
+# Doomsday's vault client connects to port 8200 when an address names no
+# port, but a Vault or OpenBAO server behind an https url without a port
+# listens on 443.  An address without a port gets 443 for https and 80 for
+# http, and an address without a scheme gets 443, because Doomsday treats
+# it as https.  Any path or trailing slash is kept, and an address that
+# already names a port, uses another scheme, or cannot be parsed is
+# returned unchanged.
+sub _with_default_port {
+	shift if ref($_[0]); # just in case it was called with $self->
+	my ($address) = @_;
+	return $address unless defined($address) && !ref($address);
+
+	my ($scheme, $authority, $rest);
+	if ($address =~ m{^([A-Za-z][A-Za-z0-9+.-]*)://([^/?#]*)(.*)$}s) {
+		($scheme, $authority, $rest) = ($1, $2, $3);
+	} elsif ($address =~ m{^([^/?#:]*://)}) {
+		return $address;
+	} elsif ($address =~ m{^([^/?#]*)(.*)$}s) {
+		($scheme, $authority, $rest) = (undef, $1, $2);
+	}
+
+	my $port = !defined($scheme)       ? 443
+	         : lc($scheme) eq 'https'  ? 443
+	         : lc($scheme) eq 'http'   ? 80
+	         : undef;
+	return $address unless defined($port);
+
+	my ($userinfo, $host) = $authority =~ m{^(.*@)?(.*)$}s;
+	$userinfo //= '';
+	return $address if $host eq '';
+	return $address if $host =~ m{^\[[^\]]*\]:\d+$} || $host =~ m{^[^\[\]:]+:\d+$};
+
+	# An empty port, as in https://host:/, takes the default too
+	(my $bare = $host) =~ s{:$}{};
+	# A bare IPv6 address without brackets cannot carry a port
+	return $address unless $bare =~ m{^\[[^\]]*\]$} || $bare !~ m{:};
+
+	my $prefix = defined($scheme) ? "${scheme}://" : '';
+	return "${prefix}${userinfo}${bare}:${port}${rest}";
+}
+
+# }}}
+# _vault_address - a vault backend address with an explicit port {{{
+# Reads the address from Vault so that _with_default_port can complete it.
+# When the address cannot be read, the vault operator is returned instead,
+# so that the merge fails on the missing value as it always has.  The
+# operator is $fallback when given, and otherwise a vault operator on $path.
+sub _vault_address {
+	my ($self, $path, $fallback) = @_;
+	my $address = $self->env->vault->get($path);
+	return $fallback // _vault_op($path)
+		unless defined($address) && !ref($address) && $address ne '';
+	return _with_default_port($address);
+}
+
+# }}}
+
 # Data Structure Creation Methods {{{
 sub _create_credhub_content {
 	my ($self, $env_name) = @_;
@@ -308,7 +366,8 @@ sub _create_vault_content {
 						properties => {
 							# The doomsday policy both kits write grants read on secret/*
 							base_path => 'secret/',
-							address   => _vault_op("${exodus}:url"),
+							# Doomsday's vault client would otherwise dial port 8200
+							address   => $self->_vault_address("${exodus}:url"),
 							ca_certs  => _vault_op("${exodus}:ca"),
 							# The server certificate names its domain, not the IP in the url
 							insecure_skip_verify => $self->TRUE,
@@ -340,7 +399,11 @@ sub _create_vault_ext_content {
 						refresh_interval => 60,
 						properties => {
 							base_path => "${vault_prefix}/${env_path}",
-							address => "(( vault meta.vault \"/vault:url\" ))",
+							# Doomsday's vault client would otherwise dial port 8200
+							address => $self->_vault_address(
+								$self->env->secrets_base . 'vault:url',
+								"(( vault meta.vault \"/vault:url\" ))"
+							),
 							ca_certs => "(( vault meta.vault \"/vault:ca\" ))",
 							namespace => "(( vault meta.vault \"/vault:namespace\" ))",
 							insecure_skip_verify => $self->TRUE,

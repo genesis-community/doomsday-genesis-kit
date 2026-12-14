@@ -31,7 +31,7 @@ instance_groups:
         type: credhub
       - name: vaults-mgmt-vault
         properties:
-          address: https://10.0.2.20
+          address: https://10.0.2.20:443
           auth:
             role_id: test-vault-role-id
             secret_id: test-vault-secret-id
@@ -42,13 +42,70 @@ instance_groups:
         type: vault
       - name: vaults-ocf-openbao
         properties:
-          address: https://10.0.2.30
+          address: https://10.0.2.30:443
           auth:
             role_id: test-openbao-role-id
             secret_id: test-openbao-secret-id
           base_path: secret/
           ca_certs: test-openbao-ca
           insecure_skip_verify: true
+        refresh_interval: 60
+        type: vault
+      - name: vaults-http-vault
+        properties:
+          address: http://10.0.2.50:80
+          auth:
+            role_id: test-http-role-id
+            secret_id: test-http-secret-id
+          base_path: secret/
+          ca_certs: test-http-ca
+          insecure_skip_verify: true
+        refresh_interval: 60
+        type: vault
+      - name: vaults-port-openbao
+        properties:
+          address: https://10.0.2.60:8443
+          auth:
+            role_id: test-port-role-id
+            secret_id: test-port-secret-id
+          base_path: secret/
+          ca_certs: test-port-ca
+          insecure_skip_verify: true
+        refresh_interval: 60
+        type: vault
+      - name: vaults-8200-vault
+        properties:
+          address: https://10.0.2.70:8200
+          auth:
+            role_id: test-8200-role-id
+            secret_id: test-8200-secret-id
+          base_path: secret/
+          ca_certs: test-8200-ca
+          insecure_skip_verify: true
+        refresh_interval: 60
+        type: vault
+      - name: vaults-slash-openbao
+        properties:
+          address: https://10.0.2.80:443/
+          auth:
+            role_id: test-slash-role-id
+            secret_id: test-slash-secret-id
+          base_path: secret/
+          ca_certs: test-slash-ca
+          insecure_skip_verify: true
+        refresh_interval: 60
+        type: vault
+      - name: vaults-ext-vault
+        properties:
+          address: https://vault.example.com:443/proxy/
+          auth:
+            role_id: test-external-role-id
+            secret_id: test-external-secret-id
+          base_path: secret/ext/vaults/ext
+          ca_certs: test-external-ca
+          insecure_skip_verify: true
+          namespace: test-external-namespace
+          trace: true
         refresh_interval: 60
         type: vault
       debug: false
