@@ -95,6 +95,61 @@ instance_groups:
           insecure_skip_verify: true
         refresh_interval: 60
         type: vault
+      - name: vaults-bare-vault
+        properties:
+          address: 10.0.2.90:443
+          auth:
+            role_id: test-bare-role-id
+            secret_id: test-bare-secret-id
+          base_path: secret/
+          ca_certs: test-bare-ca
+          insecure_skip_verify: true
+        refresh_interval: 60
+        type: vault
+      - name: vaults-ipv6-openbao
+        properties:
+          address: https://[fd00::5]:443
+          auth:
+            role_id: test-ipv6-role-id
+            secret_id: test-ipv6-secret-id
+          base_path: secret/
+          ca_certs: test-ipv6-ca
+          insecure_skip_verify: true
+        refresh_interval: 60
+        type: vault
+      - name: vaults-user-vault
+        properties:
+          address: https://doomsday@10.0.2.95:443
+          auth:
+            role_id: test-user-role-id
+            secret_id: test-user-secret-id
+          base_path: secret/
+          ca_certs: test-user-ca
+          insecure_skip_verify: true
+        refresh_interval: 60
+        type: vault
+      - name: vaults-space-openbao
+        properties:
+          address: https://10.0.2.85:443
+          auth:
+            role_id: test-space-role-id
+            secret_id: test-space-secret-id
+          base_path: secret/
+          ca_certs: test-space-ca
+          insecure_skip_verify: true
+        refresh_interval: 60
+        type: vault
+      - name: vaults-malformed-vault
+        properties:
+          address: https:/10.0.2.99
+          auth:
+            role_id: test-malformed-role-id
+            secret_id: test-malformed-secret-id
+          base_path: secret/
+          ca_certs: test-malformed-ca
+          insecure_skip_verify: true
+        refresh_interval: 60
+        type: vault
       - name: vaults-ext-vault
         properties:
           address: https://vault.example.com:443/proxy/

@@ -64,7 +64,27 @@ var _ = Describe("Doomsday Kit", func() {
 				GenesisManifest: And(
 					MatchRegexp(`Not monitoring the \S*vaults-stale\S* vault deployment`),
 					ContainSubstring("doomsday_approle_secret"),
+					// The vaults-nourl deployment has no url, so it is
+					// skipped rather than given a backend without an address.
+					MatchRegexp(`Not monitoring the \S*vaults-nourl\S* openbao deployment: its exodus data at\s+\S*/secret/exodus/vaults-nourl/openbao\S* has no \S*url\S*\.`),
 					HaveSuffix("exited with: 0\n"),
+				),
+			},
+		})
+		Test(Environment{
+			Name:        "fallback-mgmt",
+			CloudConfig: "aws-fallback-mgmt",
+			CPI:         "aws",
+			// The external vault named in the vault prefixes has no url, so
+			// the hook writes the vault operator and the merge fails on it.
+			OutputMatchers: OutputMatchers{
+				GenesisCheck: And(
+					ContainSubstring("backends.fallback-ext-vault.properties.address: secret /secret/fallback/mgmt/doomsday/vault:url not found"),
+					ContainSubstring("exited with: 1\n"),
+				),
+				GenesisManifest: And(
+					ContainSubstring("backends.fallback-ext-vault.properties.address: secret /secret/fallback/mgmt/doomsday/vault:url not found"),
+					ContainSubstring("exited with: 1\n"),
 				),
 			},
 		})

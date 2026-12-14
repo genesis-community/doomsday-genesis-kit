@@ -86,6 +86,41 @@ secret/exodus/vaults-slash/openbao:
   doomsday_approle_id: test-slash-role-id
   doomsday_approle_secret: test-slash-secret-id
 
+secret/exodus/vaults-bare/vault:
+  url: 10.0.2.90
+  ca: test-bare-ca
+  doomsday_approle_id: test-bare-role-id
+  doomsday_approle_secret: test-bare-secret-id
+
+secret/exodus/vaults-ipv6/openbao:
+  url: https://[fd00::5]
+  ca: test-ipv6-ca
+  doomsday_approle_id: test-ipv6-role-id
+  doomsday_approle_secret: test-ipv6-secret-id
+
+secret/exodus/vaults-user/vault:
+  url: https://doomsday@10.0.2.95
+  ca: test-user-ca
+  doomsday_approle_id: test-user-role-id
+  doomsday_approle_secret: test-user-secret-id
+
+secret/exodus/vaults-space/openbao:
+  url: " https://10.0.2.85 "
+  ca: test-space-ca
+  doomsday_approle_id: test-space-role-id
+  doomsday_approle_secret: test-space-secret-id
+
+secret/exodus/vaults-malformed/vault:
+  url: https:/10.0.2.99
+  ca: test-malformed-ca
+  doomsday_approle_id: test-malformed-role-id
+  doomsday_approle_secret: test-malformed-secret-id
+
+secret/exodus/vaults-nourl/openbao:
+  ca: test-nourl-ca
+  doomsday_approle_id: test-nourl-role-id
+  doomsday_approle_secret: test-nourl-secret-id
+
 secret/vaults/mgmt/doomsday/vault/prefixes:
   vaults-ext: secret/ext
 secret/vaults/mgmt/doomsday/vault:

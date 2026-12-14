@@ -8,7 +8,7 @@ case " $* " in
   *" deployments "*)
     case "${BOSH_DEPLOYMENT:-}" in
       vaults-mgmt-doomsday)
-        rows='{"name":"vaults-mgmt-doomsday"},{"name":"vaults-mgmt-vault"},{"name":"vaults-ocf-openbao"},{"name":"vaults-stale-vault"},{"name":"vaults-http-vault"},{"name":"vaults-port-openbao"},{"name":"vaults-8200-vault"},{"name":"vaults-slash-openbao"}' ;;
+        rows='{"name":"vaults-mgmt-doomsday"},{"name":"vaults-mgmt-vault"},{"name":"vaults-ocf-openbao"},{"name":"vaults-stale-vault"},{"name":"vaults-http-vault"},{"name":"vaults-port-openbao"},{"name":"vaults-8200-vault"},{"name":"vaults-slash-openbao"},{"name":"vaults-bare-vault"},{"name":"vaults-ipv6-openbao"},{"name":"vaults-user-vault"},{"name":"vaults-space-openbao"},{"name":"vaults-malformed-vault"},{"name":"vaults-nourl-openbao"}' ;;
       *)
         rows='' ;;
     esac

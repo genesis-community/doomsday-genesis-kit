@@ -249,13 +249,14 @@ sub _vault_op {
 # port, but a Vault or OpenBAO server behind an https url without a port
 # listens on 443.  An address without a port gets 443 for https and 80 for
 # http, and an address without a scheme gets 443, because Doomsday treats
-# it as https.  Any path or trailing slash is kept, and an address that
-# already names a port, uses another scheme, or cannot be parsed is
-# returned unchanged.
+# it as https.  Surrounding whitespace is dropped, and any path or trailing
+# slash is kept.  An address that already names a port, uses another
+# scheme, or cannot be parsed is returned unchanged.
 sub _with_default_port {
 	shift if ref($_[0]); # just in case it was called with $self->
 	my ($address) = @_;
 	return $address unless defined($address) && !ref($address);
+	$address =~ s/^\s+|\s+$//g;
 
 	my ($scheme, $authority, $rest);
 	if ($address =~ m{^([A-Za-z][A-Za-z0-9+.-]*)://([^/?#]*)(.*)$}s) {
@@ -264,6 +265,8 @@ sub _with_default_port {
 		return $address;
 	} elsif ($address =~ m{^([^/?#]*)(.*)$}s) {
 		($scheme, $authority, $rest) = (undef, $1, $2);
+		# A scheme with a malformed separator, as in https:/host, is not a host
+		return $address if $authority =~ m{^[A-Za-z][A-Za-z0-9+.-]*:$};
 	}
 
 	my $port = !defined($scheme)       ? 443
@@ -296,7 +299,7 @@ sub _vault_address {
 	my ($self, $path, $fallback) = @_;
 	my $address = $self->env->vault->get($path);
 	return $fallback // _vault_op($path)
-		unless defined($address) && !ref($address) && $address ne '';
+		unless defined($address) && !ref($address) && $address =~ /\S/;
 	return _with_default_port($address);
 }
 
