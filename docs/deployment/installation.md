@@ -251,4 +251,4 @@ After successfully deploying Doomsday:
 2. [Set up regular certificate scanning](../operations/certificate-management.md)
 3. [Integrate with other systems](../operations/integration.md)
 
-For more information, refer to the [Doomsday documentation](https://github.com/doomsday-project/doomsday-boshrelease).
+For more information, refer to the [Doomsday documentation](https://github.com/cloudfoundry-community/doomsday-boshrelease).

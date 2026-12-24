@@ -32,7 +32,7 @@ Welcome to the documentation for the Doomsday Genesis Kit, which deploys and man
 
 - [Main README](../README.md): Overview and quick start
 - [Manual](../MANUAL.md): Comprehensive user manual
-- [Doomsday BOSH Release](https://github.com/doomsday-project/doomsday-boshrelease): Upstream project
+- [Doomsday BOSH Release](https://github.com/cloudfoundry-community/doomsday-boshrelease): Upstream project
 
 ## Getting Help
 

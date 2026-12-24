@@ -92,5 +92,5 @@ Each IaaS provider has specific configuration requirements. See `MANUAL.md` for 
 ## More Information
 
 - [Detailed Manual](MANUAL.md)
-- [Doomsday BOSH Release](https://github.com/doomsday-project/doomsday-boshrelease)
+- [Doomsday BOSH Release](https://github.com/cloudfoundry-community/doomsday-boshrelease)
 - [Deployment Documentation](docs/README.md)

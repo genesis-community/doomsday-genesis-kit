@@ -1,6 +1,6 @@
 # Doomsday Genesis Kit Manual
 
-The **Doomsday Genesis Kit** deploys and manages the Doomsday certificate monitoring service using the [Doomsday BOSH Release](https://github.com/doomsday-project/doomsday-boshrelease).
+The **Doomsday Genesis Kit** deploys and manages the Doomsday certificate monitoring service using the [Doomsday BOSH Release](https://github.com/cloudfoundry-community/doomsday-boshrelease).
 
 ## Table of Contents
 

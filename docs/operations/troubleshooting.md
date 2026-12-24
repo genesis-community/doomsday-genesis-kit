@@ -345,6 +345,6 @@ genesis my-environment bosh ssh doomsday/0 -c "ps aux | grep doomsday"
 
 If you cannot resolve an issue using this guide:
 
-1. Check the [Doomsday BOSH Release documentation](https://github.com/doomsday-project/doomsday-boshrelease)
+1. Check the [Doomsday BOSH Release documentation](https://github.com/cloudfoundry-community/doomsday-boshrelease)
 2. File an issue on the [Doomsday Genesis Kit repository](https://github.com/genesis-community/doomsday-genesis-kit)
 3. Contact your Genesis administrator for additional assistance

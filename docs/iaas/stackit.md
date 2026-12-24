@@ -241,4 +241,4 @@ If Doomsday performance is suboptimal:
 
 - [STACKIT Documentation](https://docs.stackit.de/)
 - [BOSH OpenStack CPI Documentation](https://bosh.io/docs/openstack-cpi/)
-- [Doomsday BOSH Release](https://github.com/doomsday-project/doomsday-boshrelease)
+- [Doomsday BOSH Release](https://github.com/cloudfoundry-community/doomsday-boshrelease)
