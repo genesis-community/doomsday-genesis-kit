@@ -62,9 +62,9 @@ instance_groups:
 name: custom-mounts-mgmt-doomsday
 releases:
 - name: doomsday
-  sha1: aaa73a9ee876524c3a8a2a7374eaef0a9d874e05
-  url: https://github.com/cloudfoundry-community/doomsday-boshrelease/releases/download/v0.9.8/doomsday-0.9.8.tgz
-  version: 0.9.8
+  sha1: 864e174f7c14e9298437bf4fc88057e5ae9e8f48
+  url: https://github.com/cloudfoundry-community/doomsday-boshrelease/releases/download/v0.9.9/doomsday-0.9.9.tgz
+  version: 0.9.9
 stemcells:
 - alias: default
   os: ubuntu-noble
