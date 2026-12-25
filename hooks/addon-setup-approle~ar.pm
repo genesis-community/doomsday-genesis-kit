@@ -132,8 +132,10 @@ sub _setup_doomsday_approle {
   info("#wui{Policy for $approle}\n#K{$policy}\n");
 
   info("Creating and configuring app role #C{$approle}...");
-	# Deleting first if exists
-  ($out,$rc,$err) = $self->vault->query("vault","delete","auth/approle/role/$approle");
+  # The openbao and vault kits create this same role and keep its login in
+  # their exodus data, which the manifest uses.  So the role is written over
+  # and never deleted: a write keeps its role ID and secret IDs, and a delete
+  # would lose both.
 
   # A role is API config, not a kv secret, so we write it natively: safe set
   # would merge into a read-back whose values come back normalised (lists,
