@@ -1,5 +1,5 @@
 releases:
 - name:    doomsday
-  version: 0.9.9
-  url:     https://github.com/cloudfoundry-community/doomsday-boshrelease/releases/download/v0.9.9/doomsday-0.9.9.tgz
-  sha1:    864e174f7c14e9298437bf4fc88057e5ae9e8f48
+  version: 0.9.10
+  url:     https://github.com/cloudfoundry-community/doomsday-boshrelease/releases/download/v0.9.10/doomsday-0.9.10.tgz
+  sha1:    631f48fffb83d353f8fba353bbdfdcc658afb451

@@ -61,9 +61,9 @@ instance_groups:
 name: resolute-mgmt-doomsday
 releases:
 - name: doomsday
-  sha1: 864e174f7c14e9298437bf4fc88057e5ae9e8f48
-  url: https://github.com/cloudfoundry-community/doomsday-boshrelease/releases/download/v0.9.9/doomsday-0.9.9.tgz
-  version: 0.9.9
+  sha1: 631f48fffb83d353f8fba353bbdfdcc658afb451
+  url: https://github.com/cloudfoundry-community/doomsday-boshrelease/releases/download/v0.9.10/doomsday-0.9.10.tgz
+  version: 0.9.10
 stemcells:
 - alias: default
   os: ubuntu-resolute
