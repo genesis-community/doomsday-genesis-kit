@@ -1,4 +1,4 @@
-package Genesis::Hook::Info::Doomsday v1.1.2;
+package Genesis::Hook::Info::Doomsday v1.1.3;
 
 use v5.20;
 use warnings;
